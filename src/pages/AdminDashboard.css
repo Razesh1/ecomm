@@ -1,0 +1,82 @@
+.adminGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.adminCard {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow: 0 10px 26px rgba(2, 6, 23, 0.06);
+  transition: transform 0.05s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.adminCard:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 18px 50px rgba(2, 6, 23, 0.12);
+  border-color: rgba(37, 99, 235, 0.22);
+}
+
+.adminCardAccent {
+  border-color: rgba(245, 158, 11, 0.28);
+  background:
+    radial-gradient(520px 180px at 20% 0%, rgba(245, 158, 11, 0.16), transparent 55%),
+    rgba(255, 255, 255, 0.9);
+}
+
+.adminIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  color: rgba(37, 99, 235, 0.95);
+  background: rgba(37, 99, 235, 0.08);
+  border: 1px solid rgba(37, 99, 235, 0.14);
+}
+
+.adminCardAccent .adminIcon {
+  color: rgba(180, 83, 9, 0.95);
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.2);
+}
+
+.adminIcon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.adminCardTitle {
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: rgba(15, 23, 42, 0.92);
+}
+
+.adminCardText {
+  color: rgba(15, 23, 42, 0.68);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.adminDenied {
+  display: grid;
+  gap: 6px;
+  border-color: rgba(239, 68, 68, 0.2);
+  background: rgba(239, 68, 68, 0.06);
+}
+
+.adminDeniedTitle {
+  font-weight: 950;
+  letter-spacing: -0.02em;
+  color: rgba(127, 29, 29, 0.95);
+}
+
+.adminDeniedText {
+  color: rgba(127, 29, 29, 0.9);
+  font-size: 13.5px;
+}
+

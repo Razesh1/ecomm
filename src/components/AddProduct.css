@@ -1,0 +1,42 @@
+/* ------------------------------
+   Add Product Page Styling
+   Matches Manage Products + Admin Dashboard styling
+-------------------------------- */
+
+.addProductContainer {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.addProductPad {
+  padding: 18px;
+}
+
+/* Form Layout */
+.addProductForm {
+  display: grid;
+  gap: 12px;
+}
+
+.addField {
+  display: grid;
+  gap: 8px;
+}
+
+.addProductForm textarea {
+  min-height: 120px;
+}
+
+/* File Input */
+.addProductForm input[type="file"] {
+  background: rgba(2, 6, 23, 0.02);
+  border: 1px dashed rgba(15, 23, 42, 0.18);
+  padding: 10px 12px;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+  .addProductContainer {
+    max-width: 100%;
+  }
+}

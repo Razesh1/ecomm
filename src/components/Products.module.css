@@ -1,0 +1,247 @@
+.productsBlock {
+  display: grid;
+  gap: 14px;
+}
+
+.productsHeader {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0 4px;
+}
+
+.productsTitle {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  font-family: var(--font-display);
+}
+
+.productsSubtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14.5px;
+}
+
+.productsTools {
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.productsToolGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toolLabel {
+  font-size: 13px;
+  font-weight: 750;
+  color: var(--muted);
+}
+
+.sortSelect {
+  min-width: 190px;
+  border-radius: 999px;
+  padding: 8px 12px;
+}
+
+.stockToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.productsMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.state {
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  padding: 28px 10px;
+  border: 1px dashed rgba(17, 32, 57, 0.18);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.productsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 18px;
+}
+
+.productLink {
+  text-decoration: none;
+  color: inherit;
+}
+
+.productCard {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(17, 32, 57, 0.12);
+  border-radius: 18px;
+  transition: box-shadow 0.22s ease, transform 0.22s ease, border-color 0.22s ease;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.75) inset;
+  animation: cardFadeIn 320ms ease both;
+}
+
+.productCard:hover {
+  box-shadow: 0 18px 40px rgba(7, 21, 44, 0.14);
+  transform: translateY(-4px);
+  border-color: rgba(15, 92, 201, 0.26);
+}
+
+.productMedia {
+  background:
+    radial-gradient(420px 180px at 30% 10%, rgba(15, 92, 201, 0.13), transparent 55%),
+    rgba(7, 21, 44, 0.02);
+  border-bottom: 1px solid rgba(17, 32, 57, 0.08);
+  padding: 16px;
+  display: grid;
+  place-items: center;
+}
+
+.productImage {
+  width: 100%;
+  height: 176px;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 30px rgba(2, 6, 23, 0.16));
+}
+
+.productBody {
+  padding: 14px 14px 16px;
+  display: grid;
+  gap: 10px;
+}
+
+.productName {
+  font-size: 15px;
+  font-weight: 760;
+  color: rgba(17, 32, 57, 0.92);
+  line-height: 1.3;
+  margin: 0;
+}
+
+.productMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.productPrice {
+  font-size: 15px;
+  font-weight: 900;
+  color: rgba(8, 127, 91, 0.96);
+}
+
+.productCta {
+  font-weight: 900;
+  color: rgba(9, 63, 139, 0.96);
+  background: rgba(15, 92, 201, 0.1);
+  border: 1px solid rgba(15, 92, 201, 0.18);
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12.3px;
+}
+
+.skeletonGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 18px;
+}
+
+.skeletonCard {
+  border-radius: 18px;
+  border: 1px solid rgba(17, 32, 57, 0.1);
+  background: rgba(255, 255, 255, 0.84);
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.skeletonMedia {
+  height: 160px;
+  border-radius: 14px;
+  background: linear-gradient(90deg, rgba(17, 32, 57, 0.07), rgba(17, 32, 57, 0.03), rgba(17, 32, 57, 0.07));
+  background-size: 220% 100%;
+  animation: shimmer 1.2s linear infinite;
+}
+
+.skeletonLine {
+  height: 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(17, 32, 57, 0.07), rgba(17, 32, 57, 0.03), rgba(17, 32, 57, 0.07));
+  background-size: 220% 100%;
+  animation: shimmer 1.2s linear infinite;
+}
+
+.skeletonLineShort {
+  height: 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(17, 32, 57, 0.07), rgba(17, 32, 57, 0.03), rgba(17, 32, 57, 0.07));
+  background-size: 220% 100%;
+  animation: shimmer 1.2s linear infinite;
+  width: 56%;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -20% 0;
+  }
+}
+
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .productsTitle {
+    font-size: 24px;
+  }
+
+  .productsTools {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .productsToolGroup {
+    width: 100%;
+  }
+
+  .sortSelect {
+    width: 100%;
+  }
+
+  .productsGrid {
+    gap: 14px;
+  }
+
+  .skeletonGrid {
+    gap: 14px;
+  }
+}

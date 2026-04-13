@@ -1,70 +1,123 @@
-# Getting Started with Create React App
+# Ecommerce Project
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Full-stack ecommerce application with a React frontend and an Express/MySQL backend. The app includes JWT authentication, Google OAuth login, product and category management, cart flow, order management, admin pages, email verification, and eSewa payment support.
 
-## Available Scripts
+## Tech Stack
 
-In the project directory, you can run:
+- Frontend: React, React Router, Context API
+- Backend: Express, MySQL, JWT, Passport Google OAuth
+- Payments: eSewa
+- Email: Nodemailer
 
-### `yarn start`
+## Project Structure
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```text
+my-app/
+|-- src/                  # React frontend
+|-- public/               # Static frontend assets
+|-- backend/
+|   |-- src/              # Express API source
+|   |-- sql/              # SQL schema/update scripts
+|   |-- .env.example      # Backend environment template
+|-- .env.example          # Frontend environment template
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Local Setup
 
-### `yarn test`
+### 1. Install dependencies
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+npm install
+cd backend
+npm install
+```
 
-### `yarn build`
+### 2. Create environment files
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Frontend:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Copy `.env.example` to `.env`.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Backend:
 
-### `yarn eject`
+Inside `backend/`, copy `.env.example` to `.env`.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+The backend loader also supports `backend/src/.env`, but `backend/.env` is the preferred location going forward.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### 3. Configure the database
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Create your MySQL database, then run the SQL files inside `backend/sql/` that match the features you want enabled.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### 4. Start the app
 
-## Learn More
+Frontend:
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```bash
+npm start
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Backend:
 
-### Code Splitting
+```bash
+cd backend
+npm start
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Default local URLs:
 
-### Analyzing the Bundle Size
+- Frontend: `http://localhost:3000`
+- Backend: `http://localhost:5000`
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## Environment Variables
 
-### Making a Progressive Web App
+Frontend `.env`:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+- `REACT_APP_API_URL`
 
-### Advanced Configuration
+Backend `.env`:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+- `PORT`
+- `FRONTEND_URL`
+- `BACKEND_URL`
+- `CORS_ORIGINS`
+- `DB_HOST`
+- `DB_USER`
+- `DB_PASSWORD`
+- `DB_NAME`
+- `JWT_SECRET`
+- `JWT_REFRESH_SECRET`
+- `SESSION_SECRET`
+- `GOOGLE_SESSION_SECRET`
+- `GOOGLE_CLIENT_ID`
+- `GOOGLE_CLIENT_SECRET`
+- `GOOGLE_CALLBACK_URL`
+- `SMTP_HOST`
+- `SMTP_PORT`
+- `SMTP_USER`
+- `SMTP_PASS`
+- `SUPER_ADMIN_NAME`
+- `SUPER_ADMIN_EMAIL`
+- `SUPER_ADMIN_PASSWORD`
+- `UPLOAD_MAX_FILE_SIZE_BYTES`
+- `API_RATE_LIMIT_MAX`
+- `ESEWA_SCD`
+- `ESEWA_SECRET_KEY`
+- `ESEWA_BASE_URL`
+- `ESEWA_FORM_URL`
+- `ESEWA_STATUS_URL`
 
-### Deployment
+## GitHub Push Checklist
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+This repo is already configured to ignore `node_modules`, build output, uploads, and local `.env` files so secrets and generated files do not get pushed.
 
-### `yarn build` fails to minify
+Use these commands from the `my-app` folder after creating an empty GitHub repository:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```bash
+git branch -M main
+git add .
+git commit -m "Add full-stack ecommerce application"
+git remote add origin https://github.com/<your-username>/<your-repo>.git
+git push -u origin main
+```
+
+If you already added a remote before, use `git remote set-url origin <repo-url>` instead of `git remote add origin`.

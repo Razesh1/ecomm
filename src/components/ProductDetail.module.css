@@ -1,0 +1,410 @@
+.detailShell {
+  display: grid;
+  gap: 16px;
+}
+
+.stateCard {
+  border: 1px solid rgba(17, 32, 57, 0.14);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 16px 36px rgba(7, 21, 44, 0.08);
+  padding: 22px;
+}
+
+.centerText {
+  text-align: center;
+  margin: 12px 0;
+  font-size: 16px;
+  color: rgba(17, 32, 57, 0.72);
+}
+
+.breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: rgba(17, 32, 57, 0.65);
+  flex-wrap: wrap;
+}
+
+.breadcrumbs a {
+  color: rgba(11, 76, 170, 0.94);
+  font-weight: 700;
+}
+
+.breadcrumbs a:hover {
+  text-decoration: underline;
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 18px;
+}
+
+.galleryPanel {
+  border: 1px solid rgba(17, 32, 57, 0.12);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 20px 40px rgba(7, 21, 44, 0.1);
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+
+.galleryFrame {
+  min-height: 420px;
+  border-radius: 16px;
+  border: 1px solid rgba(17, 32, 57, 0.1);
+  background:
+    radial-gradient(380px 200px at 16% 0%, rgba(15, 92, 201, 0.14), transparent 55%),
+    radial-gradient(320px 220px at 86% 92%, rgba(8, 127, 91, 0.14), transparent 55%),
+    rgba(243, 248, 255, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+
+.mainImage {
+  width: 100%;
+  max-height: 392px;
+  object-fit: contain;
+  transform-origin: center;
+  animation: imageReveal 240ms ease;
+}
+
+.imagePlaceholder {
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px dashed rgba(17, 32, 57, 0.26);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.imagePlaceholder span {
+  font-family: var(--font-display);
+  font-size: 58px;
+  font-weight: 800;
+  color: rgba(17, 32, 57, 0.38);
+}
+
+.thumbRail {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.thumbActive {
+  width: 74px;
+  height: 74px;
+  border-radius: 12px;
+  border: 2px solid rgba(15, 92, 201, 0.55);
+  background: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+
+.thumbActive img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.thumbHint {
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(17, 32, 57, 0.6);
+}
+
+.infoPanel {
+  display: grid;
+  gap: 14px;
+}
+
+.summaryCard {
+  border: 1px solid rgba(17, 32, 57, 0.12);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.93);
+  box-shadow: 0 14px 34px rgba(7, 21, 44, 0.08);
+  padding: 18px;
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.metaChip {
+  font-size: 12px;
+}
+
+.skuText {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(17, 32, 57, 0.6);
+  font-weight: 700;
+}
+
+.productTitle {
+  margin: 0;
+  color: rgba(17, 32, 57, 0.96);
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.45rem + 1vw, 2.25rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.productPrice {
+  margin: 14px 0 0;
+  color: rgba(12, 130, 89, 0.98);
+  font-size: clamp(1.45rem, 1.25rem + 0.45vw, 1.75rem);
+  font-weight: 900;
+}
+
+.productPriceNote {
+  margin: 3px 0 10px;
+  font-size: 12px;
+  color: rgba(17, 32, 57, 0.56);
+}
+
+.stockState {
+  margin: 0 0 12px;
+  width: fit-content;
+  padding: 7px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.stockStateIn {
+  color: rgba(8, 93, 61, 0.95);
+  background: rgba(8, 127, 91, 0.13);
+  border-color: rgba(8, 127, 91, 0.26);
+}
+
+.stockStateLow {
+  color: rgba(133, 78, 2, 0.96);
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.26);
+}
+
+.stockStateOut {
+  color: rgba(127, 29, 29, 0.95);
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.22);
+}
+
+.productDescription {
+  margin: 0;
+  color: rgba(17, 32, 57, 0.74);
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+.purchaseCard {
+  border: 1px solid rgba(17, 32, 57, 0.12);
+  border-radius: 20px;
+  background: rgba(248, 252, 255, 0.92);
+  box-shadow: 0 16px 36px rgba(7, 21, 44, 0.08);
+  padding: 18px;
+  display: grid;
+  gap: 12px;
+}
+
+.purchaseTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: rgba(17, 32, 57, 0.92);
+}
+
+.purchaseSubtitle {
+  margin: 0;
+  color: rgba(17, 32, 57, 0.7);
+  font-size: 13.5px;
+}
+
+.addToCartBtn {
+  width: 100%;
+  min-height: 48px;
+  font-size: 15px;
+}
+
+.benefitsList {
+  border-top: 1px dashed rgba(17, 32, 57, 0.2);
+  padding-top: 10px;
+  display: grid;
+  gap: 8px;
+}
+
+.benefitItem {
+  margin: 0;
+  padding-left: 16px;
+  position: relative;
+  font-size: 13px;
+  color: rgba(17, 32, 57, 0.72);
+}
+
+.benefitItem::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  position: absolute;
+  left: 2px;
+  top: 8px;
+  background: rgba(15, 92, 201, 0.76);
+}
+
+.detailsCard {
+  border: 1px solid rgba(17, 32, 57, 0.12);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 14px 30px rgba(7, 21, 44, 0.06);
+  padding: 18px;
+}
+
+.detailsTitle {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  font-family: var(--font-display);
+  color: rgba(17, 32, 57, 0.92);
+}
+
+.detailsText {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: rgba(17, 32, 57, 0.74);
+}
+
+.cartPopup {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  border-radius: 16px;
+  border: 1px solid rgba(17, 32, 57, 0.16);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 20px 48px rgba(7, 21, 44, 0.26);
+  z-index: 1000;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 460px;
+  animation: toastIn 220ms ease;
+}
+
+.cartPopup img,
+.popupFallback {
+  width: 66px;
+  height: 66px;
+  object-fit: contain;
+  border-radius: 10px;
+  border: 1px solid rgba(17, 32, 57, 0.12);
+  background: rgba(243, 248, 255, 0.84);
+}
+
+.popupContent p {
+  margin: 0 0 8px;
+  color: rgba(17, 32, 57, 0.9);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.popupButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes imageReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 1080px) {
+  .heroGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .galleryFrame {
+    min-height: 360px;
+  }
+
+  .mainImage {
+    max-height: 320px;
+  }
+}
+
+@media (max-width: 768px) {
+  .galleryPanel,
+  .summaryCard,
+  .purchaseCard,
+  .detailsCard {
+    border-radius: 16px;
+    padding: 14px;
+  }
+
+  .galleryFrame {
+    min-height: 300px;
+  }
+
+  .cartPopup {
+    right: 12px;
+    left: 12px;
+    bottom: 12px;
+    max-width: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .breadcrumbs {
+    font-size: 12px;
+    gap: 7px;
+  }
+
+  .galleryFrame {
+    min-height: 250px;
+  }
+
+  .mainImage {
+    max-height: 220px;
+  }
+
+  .thumbActive {
+    width: 60px;
+    height: 60px;
+  }
+}

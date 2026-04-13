@@ -1,0 +1,143 @@
+.manageUsersContainer {
+  display: grid;
+  gap: 14px;
+}
+
+.headerRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.title {
+  margin: 0;
+  font-size: 26px;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.tableCard {
+  border-radius: 18px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 10px 26px rgba(2, 6, 23, 0.06);
+  overflow: auto;
+}
+
+/* Table styling */
+.usersTable {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: transparent;
+  min-width: 760px;
+}
+
+.usersTable th,
+.usersTable td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.1);
+}
+
+.usersTable th {
+  position: sticky;
+  top: 0;
+  background: rgba(248, 250, 252, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-weight: 900;
+  color: rgba(15, 23, 42, 0.72);
+  font-size: 12.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.usersTable tr:hover {
+  background-color: rgba(2, 6, 23, 0.02);
+}
+
+/* Inputs inside table */
+.usersTable input[type="text"],
+.usersTable input[type="email"],
+.usersTable select {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  border-radius: 12px;
+  font-size: 0.9rem;
+  width: 100%;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.usersTable input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+}
+
+/* Action buttons */
+.actionBtns {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.actionBtns button {
+  padding: 0.5rem 0.7rem;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 850;
+  transition: background-color 0.2s ease;
+}
+
+.editBtn,
+.saveBtn {
+  background: rgba(37, 99, 235, 0.1);
+  border-color: rgba(37, 99, 235, 0.2);
+  color: rgba(29, 78, 216, 0.95);
+}
+
+.editBtn:hover,
+.saveBtn:hover {
+  background: rgba(37, 99, 235, 0.14);
+}
+
+.cancelBtn {
+  background-color: rgba(255, 255, 255, 0.9);
+  color: rgba(15, 23, 42, 0.82);
+}
+
+.cancelBtn:hover {
+  background-color: rgba(2, 6, 23, 0.02);
+}
+
+/* Delete button */
+.deleteBtn {
+  background-color: rgba(220, 38, 38, 0.09);
+  border-color: rgba(220, 38, 38, 0.22);
+  color: rgba(127, 29, 29, 0.95);
+}
+
+.deleteBtn:hover {
+  background-color: rgba(220, 38, 38, 0.13);
+}
+
+/* Responsive table */
+@media (max-width: 768px) {
+  .usersTable th,
+  .usersTable td {
+    padding: 0.5rem;
+    font-size: 0.85rem;
+  }
+
+  .actionBtns {
+    flex-direction: row;
+    gap: 0.3rem;
+  }
+}

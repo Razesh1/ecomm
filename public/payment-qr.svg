@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
+  <rect x="0" y="0" width="320" height="320" fill="#ffffff" />
+  <rect x="12" y="12" width="296" height="296" rx="20" fill="#f8fafc" stroke="#0f172a" stroke-opacity="0.15" />
+  <g fill="#0f172a" fill-opacity="0.12">
+    <rect x="44" y="44" width="60" height="60" rx="8" />
+    <rect x="216" y="44" width="60" height="60" rx="8" />
+    <rect x="44" y="216" width="60" height="60" rx="8" />
+    <rect x="132" y="132" width="56" height="56" rx="10" />
+  </g>
+  <g fill="#0f172a">
+    <text x="160" y="158" font-size="14" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial" text-anchor="middle">
+      Replace with your QR
+    </text>
+    <text x="160" y="182" font-size="12" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial" text-anchor="middle" fill-opacity="0.7">
+      public/payment-qr.svg
+    </text>
+  </g>
+</svg>
+

@@ -1,0 +1,210 @@
+.homeHero {
+  padding: 30px 0 24px;
+}
+
+.homeHeroInner {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.homeKicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 12px;
+  color: rgba(9, 63, 139, 0.96);
+  background: rgba(15, 92, 201, 0.11);
+  border: 1px solid rgba(15, 92, 201, 0.22);
+  padding: 7px 10px;
+  border-radius: 999px;
+}
+
+.homeTitle {
+  margin: 14px 0 0;
+  font-size: clamp(2rem, 1.2rem + 2.4vw, 3.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  font-family: var(--font-display);
+}
+
+.homeSubtitle {
+  margin: 12px 0 0;
+  max-width: 60ch;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.homeCtas {
+  display: flex;
+  gap: 11px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.homeStats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.homeStat {
+  border: 1px solid rgba(17, 32, 57, 0.12);
+  background: rgba(255, 255, 255, 0.76);
+  border-radius: 16px;
+  padding: 12px 13px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.homeStat:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(7, 21, 44, 0.1);
+  border-color: rgba(15, 92, 201, 0.22);
+}
+
+.homeStatNum {
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.homeStatLabel {
+  margin-top: 4px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.homeHeroCardPad {
+  padding: 18px;
+}
+
+.homeHeroCardTitle {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+}
+
+.homeTips {
+  margin: 12px 0 0;
+  padding-left: 17px;
+  color: var(--muted);
+  font-size: 13.8px;
+  line-height: 1.6;
+}
+
+.homeHeroCardFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(17, 32, 57, 0.1);
+}
+
+.homeLink {
+  color: rgba(15, 92, 201, 0.96);
+  font-weight: 900;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.homeTrustStrip {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.homeTrustItem {
+  border: 1px solid rgba(17, 32, 57, 0.12);
+  background: rgba(255, 255, 255, 0.72);
+  border-radius: 16px;
+  padding: 12px 13px;
+  display: grid;
+  gap: 2px;
+}
+
+.homeTrustTitle {
+  font-size: 13.5px;
+  font-weight: 800;
+}
+
+.homeTrustText {
+  font-size: 12.8px;
+  color: var(--muted);
+}
+
+.homeSection {
+  padding: 10px 0 24px;
+}
+
+.homeSectionHeader {
+  display: grid;
+  gap: 6px;
+  margin: 14px 0 14px;
+}
+
+.homeSectionTitle {
+  margin: 0;
+  font-size: 24px;
+  letter-spacing: -0.03em;
+  font-family: var(--font-display);
+}
+
+.homeSectionSub {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.homeFeatureSection {
+  padding: 0 0 34px;
+}
+
+.homeFeatureGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.homeFeatureCard {
+  border-radius: 16px;
+  padding: 14px 14px;
+  border: 1px solid rgba(17, 32, 57, 0.12);
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.homeFeatureCard h3 {
+  margin: 0;
+  font-size: 15px;
+  font-family: var(--font-display);
+}
+
+.homeFeatureCard p {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+@media (max-width: 920px) {
+  .homeHeroInner {
+    grid-template-columns: 1fr;
+  }
+
+  .homeTrustStrip {
+    grid-template-columns: 1fr;
+  }
+
+  .homeFeatureGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .homeStats {
+    grid-template-columns: 1fr;
+  }
+}
