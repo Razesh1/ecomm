@@ -22,6 +22,9 @@ CREATE TABLE IF NOT EXISTS orders (
   UNIQUE KEY uq_orders_user_id_idempotency_key (user_id, idempotency_key)
 ) ENGINE=InnoDB;
 
+
+
+
 CREATE TABLE IF NOT EXISTS order_items (
   id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   order_id BIGINT UNSIGNED NOT NULL,

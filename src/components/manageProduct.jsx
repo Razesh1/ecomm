@@ -255,7 +255,7 @@ const ManageProducts = () => {
                     value={formData.price}
                     onChange={handleChange}
                     placeholder="Price"
-                  />
+                  />0
                   <input
                     name="description"
                     value={formData.description}

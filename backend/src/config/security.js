@@ -8,6 +8,10 @@ const toList = (value) =>
 
 export const isProduction = process.env.NODE_ENV === "production";
 
+const ensure = (condition, message) => {
+  if (!condition) throw new Error(message);
+};
+
 const defaultFrontendOrigin = "http://localhost:3000";
 export const allowedOrigins = toList(process.env.CORS_ORIGINS || process.env.FRONTEND_URL) || [];
 if (!allowedOrigins.length) {
@@ -38,6 +42,14 @@ const looksWeakSecret = (value) => {
   return insecureSecrets.has(v.toLowerCase());
 };
 
+const getSessionSecret = () => {
+  const secret = String(
+    process.env.GOOGLE_SESSION_SECRET || process.env.SESSION_SECRET || ""
+  ).trim();
+  ensure(Boolean(secret), "Missing GOOGLE_SESSION_SECRET or SESSION_SECRET");
+  return secret;
+};
+
 const sameSiteValue = normalizeSameSite(process.env.COOKIE_SAMESITE || "Lax");
 const maxAgeMs = Number.parseInt(process.env.REFRESH_COOKIE_MAX_AGE_MS || "", 10);
 export const refreshCookieMaxAgeMs =
@@ -58,7 +70,7 @@ export const getClearRefreshCookieOptions = () => ({
 
 export const getSessionOptions = () => ({
   name: process.env.SESSION_COOKIE_NAME || "sid",
-  secret: process.env.GOOGLE_SESSION_SECRET || process.env.SESSION_SECRET || "secretkey",
+  secret: getSessionSecret(),
   resave: false,
   saveUninitialized: false,
   proxy: isProduction,
@@ -88,15 +100,17 @@ export const basicSecurityHeaders = (req, res, next) => {
   next();
 };
 
-const ensure = (condition, message) => {
-  if (!condition) throw new Error(message);
-};
-
 export const assertRuntimeConfig = () => {
   const requiredAlways = ["PORT", "DB_HOST", "DB_USER", "DB_NAME", "JWT_SECRET", "JWT_REFRESH_SECRET"];
   for (const key of requiredAlways) {
     ensure(Boolean(String(process.env[key] || "").trim()), `Missing required env: ${key}`);
   }
+
+  ensure(
+    Boolean(String(process.env.GOOGLE_SESSION_SECRET || process.env.SESSION_SECRET || "").trim()),
+    "Missing GOOGLE_SESSION_SECRET or SESSION_SECRET"
+  );
+  ensure(Boolean(String(process.env.ESEWA_SECRET_KEY || "").trim()), "Missing ESEWA_SECRET_KEY");
 
   if (!isProduction) return;
 
@@ -110,7 +124,10 @@ export const assertRuntimeConfig = () => {
 
   ensure(!looksWeakSecret(process.env.JWT_SECRET), "JWT_SECRET is weak in production");
   ensure(!looksWeakSecret(process.env.JWT_REFRESH_SECRET), "JWT_REFRESH_SECRET is weak in production");
-  ensure(!looksWeakSecret(process.env.GOOGLE_SESSION_SECRET), "GOOGLE_SESSION_SECRET is weak in production");
+  ensure(
+    !looksWeakSecret(process.env.GOOGLE_SESSION_SECRET || process.env.SESSION_SECRET),
+    "Session secret is weak in production"
+  );
 
   const paymentProductCode = String(process.env.ESEWA_SCD || "").trim().toUpperCase();
   const paymentBaseUrl = String(process.env.ESEWA_BASE_URL || "").trim().toLowerCase();

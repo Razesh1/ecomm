@@ -10,9 +10,9 @@ export const addToCart = async (req, res) => {
   if (!Number.isInteger(quantity) || quantity <= 0) {
     return res.status(400).json({ message: "Quantity must be a positive integer" });
   }
-  const parsedProductId = Number.parseInt(productId,10);
 
   
+  const parsedProductId = Number.parseInt(productId,10);  
   if (!Number.isInteger(parsedProductId)) {
     return res.status(400).json({ message: "Valid productId is required" });
   }
@@ -134,7 +134,6 @@ export const getCart = async (req, res) => {
   try {
 
     const [items] = await db.query(
-
       `SELECT 
         cart_items.id,
         cart_items.quantity,

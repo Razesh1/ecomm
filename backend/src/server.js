@@ -56,12 +56,12 @@ app.use("/api/auth", googleAuthRoutes);
 
 // Other routes
 app.use("/api/auth", authRoutes);
-app.use("/api/products", productRoutes);
-app.use("/api/category", categoryRoutes);
-app.use("/api/cart", cartRoutes);
-app.use("/api/orders", orderRoutes);
-app.use("/api/payments", paymentRoutes);
-app.use("/api/admin", AdminRoutes);
+app.use("/api/products",productRoutes);
+app.use("/api/category",categoryRoutes);
+app.use("/api/cart",cartRoutes);
+app.use("/api/orders",orderRoutes);
+app.use("/api/payments",paymentRoutes);
+app.use("/api/admin",AdminRoutes);
 
 
 // Serve uploads

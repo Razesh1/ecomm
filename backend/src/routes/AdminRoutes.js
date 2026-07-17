@@ -22,7 +22,6 @@ router.post("/change-password", protect, changePassword);
 router.get("/users", protect, adminOnly, forcePasswordChange, getAllUsers);
 router.put("/users/:id", protect, adminOnly, forcePasswordChange, updateUser);
 router.delete("/users/:id", protect, adminOnly, forcePasswordChange, deleteUser);
-
 // ------------------------
 // Super Admin ONLY
 // ------------------------

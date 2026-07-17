@@ -5,8 +5,13 @@ const trimTrailingSlash = (value) => String(value || "").replace(/\/+$/, "");
 export const getEsewaProductCode = () =>
   String(process.env.ESEWA_SCD || process.env.ESEWA_PRODUCT_CODE || "EPAYTEST").trim();
 
-export const getEsewaSecretKey = () =>
-  String(process.env.ESEWA_SECRET_KEY || "8gBm/:&EnhH.1/q").trim();
+export const getEsewaSecretKey = () => {
+  const secret = String(process.env.ESEWA_SECRET_KEY || "").trim();
+  if (!secret) {
+    throw new Error("Missing ESEWA_SECRET_KEY");
+  }
+  return secret;
+};
 
 export const getEsewaFormUrl = () =>
   String(process.env.ESEWA_FORM_URL || "https://rc-epay.esewa.com.np/api/epay/main/v2/form").trim();

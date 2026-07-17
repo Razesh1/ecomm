@@ -1,5 +1,12 @@
 import { db } from "../config/db.js";
 import bcrypt from "bcryptjs";
+import {
+  basePasswordMinLength,
+  getPasswordPolicyMessage,
+  isStrongPassword,
+  privilegedPasswordMinLength,
+  requiresPrivilegedPasswordPolicy,
+} from "../utils/passwordPolicy.js";
 
 const normalizeRole = (role) => {
   if (role == null) return null;
@@ -52,8 +59,12 @@ export const createAdminUser = async (req, res) => {
       return res.status(400).json({ message: "Invalid email format." });
     }
 
-    if (String(password).length < 8) {
-      return res.status(400).json({ message: "Password must be at least 8 characters." });
+    if (!isStrongPassword(password, { minLength: privilegedPasswordMinLength })) {
+      return res.status(400).json({
+        message: `Temporary ${getPasswordPolicyMessage({
+          minLength: privilegedPasswordMinLength,
+        }).toLowerCase()}`,
+      });
     }
 
     const [existing] = await db.query("SELECT id FROM users WHERE email = ?", [email]);
@@ -98,7 +109,8 @@ export const updateUser = async (req, res) => {
     }
 
     const target = targetRows[0];
-
+    
+    
     // Only super admins can modify admin/super-admin accounts
     if (
       requesterRole !== "super_admin" &&
@@ -224,10 +236,13 @@ export const changePassword = async (req, res) => {
         .json({ message: "Current password and new password are required" });
     }
 
-    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
-    if (!passwordRegex.test(newPassword)) {
+    const minLength = requiresPrivilegedPasswordPolicy(req.user?.role)
+      ? privilegedPasswordMinLength
+      : basePasswordMinLength;
+
+    if (!isStrongPassword(newPassword, { minLength })) {
       return res.status(400).json({
-        message: "New password must be 8+ chars and include upper, lower, number, and symbol.",
+        message: `New ${getPasswordPolicyMessage({ minLength }).toLowerCase()}`,
       });
     }
 
@@ -255,4 +270,3 @@ export const changePassword = async (req, res) => {
     res.status(500).json({ message: "Failed to update password" });
   }
 };
-

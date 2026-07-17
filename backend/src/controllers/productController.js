@@ -21,6 +21,14 @@ const parsePrice = (value) => {
   return Number.isFinite(n) ? n : null;
 };
 
+const normalizeUploadPath = (value) => {
+  const raw = String(value || "").trim();
+  if (!raw) return null;
+
+  const match = raw.match(/^\/uploads\/([A-Za-z0-9._-]+\.(?:jpg|jpeg|png|webp|gif))$/i);
+  return match ? `/uploads/${match[1]}` : null;
+};
+
 // -------------------- ADD PRODUCT (Admin) --------------------
 export const addProduct = async (req, res) => {
   try {
@@ -192,7 +200,11 @@ export const updateProduct = async (req, res) => {
         });
       }
     } else if (req.body.image_url) {
-      image_url = req.body.image_url;
+      const safeImageUrl = normalizeUploadPath(req.body.image_url);
+      if (!safeImageUrl) {
+        return res.status(400).json({ message: "Invalid image URL" });
+      }
+      image_url = safeImageUrl;
     }
 
     const updatedName =
@@ -357,4 +369,3 @@ export const searchProducts = async (req, res) => {
     res.status(500).json({ message: "Search failed" });
   }
 };
-

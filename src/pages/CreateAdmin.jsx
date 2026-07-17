@@ -4,6 +4,9 @@ import { AuthContext } from "../context/authContext";
 import { apiFetch } from "../config/api";
 import "./CreateAdmin.css";
 
+const adminPasswordRegex =
+  /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{12,}$/;
+
 const CreateAdmin = () => {
   const { user, token } = useContext(AuthContext);
 
@@ -35,6 +38,11 @@ const CreateAdmin = () => {
     e.preventDefault();
     setError("");
     setSuccess("");
+
+    if (!adminPasswordRegex.test(form.password)) {
+      setError("Temporary password must be 12+ chars and include upper, lower, number, and symbol.");
+      return;
+    }
 
     try {
       setLoading(true);
@@ -120,15 +128,15 @@ const CreateAdmin = () => {
                       id="adminPassword"
                       name="password"
                       type="password"
-                      placeholder="Minimum 8 characters"
+                      placeholder="Minimum 12 characters"
                       value={form.password}
                       onChange={handleChange}
-                      minLength={8}
+                      minLength={12}
                       required
                       disabled={loading}
                     />
                     <div className="helpText">
-                      Share this password securely (avoid chat apps and screenshots).
+                      Use 12+ characters with upper, lower, number, and symbol. Share it securely.
                     </div>
                   </div>
 

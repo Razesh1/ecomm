@@ -4,6 +4,8 @@ import { AuthContext } from "../context/authContext";
 import "./ForcePasswordChange.css";
 import { apiFetch } from "../config/api";
 
+const privilegedRoles = new Set(["admin", "super_admin"]);
+
 const ForcePasswordChange = () => {
   const { user, token, loading: authLoading, fetchNewAccessToken, logout } =
     useContext(AuthContext);
@@ -13,6 +15,8 @@ const ForcePasswordChange = () => {
   useEffect(() => {
     latestUserRef.current = user;
   }, [user]);
+
+  const minPasswordLength = privilegedRoles.has(user?.role) ? 12 : 8;
 
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
@@ -38,12 +42,12 @@ const ForcePasswordChange = () => {
     const hasSymbol = /[^A-Za-z0-9]/.test(newPassword);
 
     return {
-      length: newPassword.length >= 8,
+      length: newPassword.length >= minPasswordLength,
       mixedCase: hasLower && hasUpper,
       number: hasNumber,
       symbol: hasSymbol,
     };
-  }, [newPassword]);
+  }, [minPasswordLength, newPassword]);
 
   const strengthScore = useMemo(() => {
     const checks = Object.values(passwordChecks);
@@ -63,7 +67,7 @@ const ForcePasswordChange = () => {
     !loading &&
     Boolean(token) &&
     currentPassword.trim().length > 0 &&
-    newPassword.length >= 8 &&
+    newPassword.length >= minPasswordLength &&
     confirmNewPassword.length > 0 &&
     newPassword === confirmNewPassword;
 
@@ -77,8 +81,8 @@ const ForcePasswordChange = () => {
       return;
     }
 
-    if (newPassword.length < 8) {
-      setError("New password must be at least 8 characters.");
+    if (newPassword.length < minPasswordLength) {
+      setError(`New password must be at least ${minPasswordLength} characters.`);
       return;
     }
 
@@ -170,7 +174,8 @@ const ForcePasswordChange = () => {
           </div>
 
           <div className="forcePasswordBanner" role="note">
-            Use a password you don't use elsewhere. Minimum length is 8 characters.
+            Use a password you don't use elsewhere. Minimum length is {minPasswordLength}{" "}
+            characters.
           </div>
 
           {error && (
@@ -239,10 +244,12 @@ const ForcePasswordChange = () => {
                   onKeyUp={handleCapsLock}
                   onKeyDown={handleCapsLock}
                   autoComplete="new-password"
-                  minLength={8}
+                  minLength={minPasswordLength}
                   autoCapitalize="none"
                   spellCheck={false}
-                  aria-invalid={newPassword.length > 0 && newPassword.length < 8}
+                  aria-invalid={
+                    newPassword.length > 0 && newPassword.length < minPasswordLength
+                  }
                   disabled={loading || authLoading || Boolean(success)}
                   required
                 />
@@ -267,7 +274,7 @@ const ForcePasswordChange = () => {
 
               <ul className="forcePasswordChecks" aria-label="Password recommendations">
                 <li data-ok={passwordChecks.length ? "true" : "false"}>
-                  At least 8 characters (required)
+                  At least {minPasswordLength} characters (required)
                 </li>
                 <li data-ok={passwordChecks.mixedCase ? "true" : "false"}>
                   Upper and lower case (recommended)

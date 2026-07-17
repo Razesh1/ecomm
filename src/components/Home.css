@@ -1,11 +1,13 @@
 .homeHero {
-  padding: 30px 0 24px;
+  padding: 34px 0 22px;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
 }
 
 .homeHeroInner {
   display: grid;
-  grid-template-columns: 1.3fr 0.7fr;
-  gap: 20px;
+  grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.6fr);
+  gap: 28px;
   align-items: start;
 }
 
@@ -13,21 +15,22 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-weight: 800;
+  font-weight: 700;
   font-size: 12px;
-  color: rgba(9, 63, 139, 0.96);
-  background: rgba(15, 92, 201, 0.11);
-  border: 1px solid rgba(15, 92, 201, 0.22);
-  padding: 7px 10px;
-  border-radius: 999px;
+  color: var(--primary-600);
+  background: var(--primary-soft);
+  border: 1px solid #c8d7ff;
+  padding: 6px 9px;
+  border-radius: var(--radius-sm);
 }
 
 .homeTitle {
   margin: 14px 0 0;
-  font-size: clamp(2rem, 1.2rem + 2.4vw, 3.25rem);
-  line-height: 1.04;
-  letter-spacing: -0.04em;
+  font-size: clamp(2rem, 1.25rem + 2vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: 0;
   font-family: var(--font-display);
+  max-width: 760px;
 }
 
 .homeSubtitle {
@@ -47,27 +50,20 @@
 .homeStats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 20px;
+  gap: 10px;
+  margin-top: 22px;
 }
 
 .homeStat {
-  border: 1px solid rgba(17, 32, 57, 0.12);
-  background: rgba(255, 255, 255, 0.76);
-  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: #fff;
+  border-radius: var(--radius-md);
   padding: 12px 13px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-}
-
-.homeStat:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 26px rgba(7, 21, 44, 0.1);
-  border-color: rgba(15, 92, 201, 0.22);
 }
 
 .homeStatNum {
-  font-weight: 900;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  letter-spacing: 0;
 }
 
 .homeStatLabel {
@@ -76,37 +72,35 @@
   color: var(--muted);
 }
 
-.homeHeroCardPad {
+.homeHeroPanel {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface2);
   padding: 18px;
+  display: grid;
+  gap: 8px;
 }
 
-.homeHeroCardTitle {
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  font-family: var(--font-display);
+.homeHeroPanel strong {
+  font-size: 18px;
 }
 
-.homeTips {
-  margin: 12px 0 0;
-  padding-left: 17px;
+.homeHeroPanel p {
+  margin: 0;
   color: var(--muted);
-  font-size: 13.8px;
-  line-height: 1.6;
+  font-size: 14px;
 }
 
-.homeHeroCardFoot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px solid rgba(17, 32, 57, 0.1);
+.homePanelLabel {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
 }
 
 .homeLink {
-  color: rgba(15, 92, 201, 0.96);
-  font-weight: 900;
+  color: var(--primary-600);
+  font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -115,13 +109,13 @@
   margin-top: 14px;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  gap: 10px;
 }
 
 .homeTrustItem {
-  border: 1px solid rgba(17, 32, 57, 0.12);
-  background: rgba(255, 255, 255, 0.72);
-  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: #fff;
+  border-radius: var(--radius-md);
   padding: 12px 13px;
   display: grid;
   gap: 2px;
@@ -129,7 +123,7 @@
 
 .homeTrustTitle {
   font-size: 13.5px;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .homeTrustText {
@@ -138,7 +132,7 @@
 }
 
 .homeSection {
-  padding: 10px 0 24px;
+  padding: 24px 0;
 }
 
 .homeSectionHeader {
@@ -150,7 +144,7 @@
 .homeSectionTitle {
   margin: 0;
   font-size: 24px;
-  letter-spacing: -0.03em;
+  letter-spacing: 0;
   font-family: var(--font-display);
 }
 
@@ -167,14 +161,14 @@
 .homeFeatureGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  gap: 10px;
 }
 
 .homeFeatureCard {
-  border-radius: 16px;
+  border-radius: var(--radius-md);
   padding: 14px 14px;
-  border: 1px solid rgba(17, 32, 57, 0.12);
-  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid var(--border);
+  background: #fff;
 }
 
 .homeFeatureCard h3 {

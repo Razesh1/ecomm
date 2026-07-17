@@ -2,13 +2,17 @@ import { db } from "../config/db.js";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import { randomBytes } from "crypto";
-import crypto from "crypto";
 import rateLimit from "express-rate-limit";
 import { transporter } from "../utils/email.js";
 import {
   getClearRefreshCookieOptions,
   getRefreshCookieOptions,
 } from "../config/security.js";
+import {
+  getRefreshTokenDays,
+  hashToken,
+  issueRefreshToken,
+} from "../utils/authTokens.js";
 
 const formatToMySQL = (date) => {
   return `${date.getFullYear()}-${(date.getMonth() + 1)
@@ -24,9 +28,6 @@ const formatToMySQL = (date) => {
     .toString()
     .padStart(2, "0")}:${date.getSeconds().toString().padStart(2, "0")}`;
 };
-
-const hashToken = (token) =>
-  crypto.createHash("sha256").update(token).digest("hex");
 
 const toBool = (value) =>
   value === true || value === 1 || String(value ?? "").trim().toLowerCase() === "true";
@@ -190,6 +191,8 @@ export const login = async (req, res) => {
     const normalizedEmail = String(email).trim().toLowerCase();
     const [rows] = await db.query("SELECT * FROM users WHERE email=?", [normalizedEmail]);
     const user = rows[0];
+
+    
     if (!user) return res.status(401).json({ message: "Invalid credentials." });
 
     // Avoid local login for OAuth-only accounts
@@ -217,17 +220,16 @@ export const login = async (req, res) => {
       { expiresIn: "15m" }
     );
 
-    const refreshToken = jwt.sign({ id: user.id }, process.env.JWT_REFRESH_SECRET, {
-      expiresIn: "7d",
-    });
+    const refreshTokenDays = getRefreshTokenDays();
+    const refreshToken = issueRefreshToken(user.id);
     const tokenHash = hashToken(refreshToken);
 
     // One refresh token per user (simple baseline)
     await db.query("DELETE FROM refresh_tokens WHERE user_id=?", [user.id]);
 
     await db.query(
-      `INSERT INTO refresh_tokens (user_id, token_hash, ip_address, user_agent, expires_at)
-       VALUES (?, ?, ?, ?, DATE_ADD(NOW(), INTERVAL 7 DAY))`,
+    `INSERT INTO refresh_tokens (user_id, token_hash, ip_address, user_agent, expires_at)
+       VALUES (?, ?, ?, ?, DATE_ADD(NOW(), INTERVAL ${refreshTokenDays} DAY))`,
       [user.id, tokenHash, req.ip, req.headers["user-agent"]]
     );
 
@@ -250,16 +252,18 @@ export const login = async (req, res) => {
 };
 
 export const logout = async (req, res) => {
+
   try {
     const token = req.cookies.refreshToken;
-    if (token) {
+    if (token) {      
       const tokenHash = hashToken(token);
       await db.query("DELETE FROM refresh_tokens WHERE token_hash=?", [tokenHash]);
     }
 
     res.clearCookie("refreshToken", getClearRefreshCookieOptions());
-
     return res.json({ message: "Logged out successfully" });
+
+
   } catch (err) {
     console.error("LOGOUT ERROR:", err);
     return res.status(500).json({ message: "Server error" });

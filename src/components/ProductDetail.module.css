@@ -4,10 +4,10 @@
 }
 
 .stateCard {
-  border: 1px solid rgba(17, 32, 57, 0.14);
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.88);
-  box-shadow: 0 16px 36px rgba(7, 21, 44, 0.08);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
   padding: 22px;
 }
 
@@ -43,10 +43,10 @@
 }
 
 .galleryPanel {
-  border: 1px solid rgba(17, 32, 57, 0.12);
-  border-radius: 22px;
-  background: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 20px 40px rgba(7, 21, 44, 0.1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
   padding: 16px;
   display: grid;
   gap: 12px;
@@ -54,12 +54,9 @@
 
 .galleryFrame {
   min-height: 420px;
-  border-radius: 16px;
-  border: 1px solid rgba(17, 32, 57, 0.1);
-  background:
-    radial-gradient(380px 200px at 16% 0%, rgba(15, 92, 201, 0.14), transparent 55%),
-    radial-gradient(320px 220px at 86% 92%, rgba(8, 127, 91, 0.14), transparent 55%),
-    rgba(243, 248, 255, 0.75);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: #f8fafc;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -128,10 +125,10 @@
 }
 
 .summaryCard {
-  border: 1px solid rgba(17, 32, 57, 0.12);
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.93);
-  box-shadow: 0 14px 34px rgba(7, 21, 44, 0.08);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
   padding: 18px;
 }
 
@@ -162,12 +159,12 @@
   font-family: var(--font-display);
   font-size: clamp(1.75rem, 1.45rem + 1vw, 2.25rem);
   line-height: 1.15;
-  letter-spacing: -0.025em;
+  letter-spacing: 0;
 }
 
 .productPrice {
   margin: 14px 0 0;
-  color: rgba(12, 130, 89, 0.98);
+  color: var(--success);
   font-size: clamp(1.45rem, 1.25rem + 0.45vw, 1.75rem);
   font-weight: 900;
 }
@@ -214,10 +211,10 @@
 }
 
 .purchaseCard {
-  border: 1px solid rgba(17, 32, 57, 0.12);
-  border-radius: 20px;
-  background: rgba(248, 252, 255, 0.92);
-  box-shadow: 0 16px 36px rgba(7, 21, 44, 0.08);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
   padding: 18px;
   display: grid;
   gap: 12px;
@@ -269,10 +266,10 @@
 }
 
 .detailsCard {
-  border: 1px solid rgba(17, 32, 57, 0.12);
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 14px 30px rgba(7, 21, 44, 0.06);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
   padding: 18px;
 }
 
@@ -294,10 +291,10 @@
   position: fixed;
   right: 22px;
   bottom: 22px;
-  border-radius: 16px;
-  border: 1px solid rgba(17, 32, 57, 0.16);
-  background: rgba(255, 255, 255, 0.95);
-  box-shadow: 0 20px 48px rgba(7, 21, 44, 0.26);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: #fff;
+  box-shadow: var(--shadow-md);
   z-index: 1000;
   padding: 12px;
   display: flex;

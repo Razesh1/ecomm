@@ -1,16 +1,26 @@
 import express from "express";
 import passport from "passport";
-import jwt from "jsonwebtoken";
-import crypto from "crypto";
 import { db } from "../config/db.js";
 import { getRefreshCookieOptions } from "../config/security.js";
+import {
+  getRefreshTokenDays,
+  hashToken,
+  issueRefreshToken,
+} from "../utils/authTokens.js";
 
 const router = express.Router();
 
-const hashToken = (token) => crypto.createHash("sha256").update(token).digest("hex");
+const getFrontendUrl = () =>
+  (process.env.FRONTEND_URL || "http://localhost:3000").replace(/\/+$/, "");
 
 // Start Google OAuth
-router.get("/google", passport.authenticate("google", { scope: ["profile", "email"] }));
+router.get(
+  "/google",
+  passport.authenticate("google", {
+    scope: ["profile", "email"],
+    state: true,
+  })
+);
 
 // Google OAuth callback
 router.get(
@@ -19,14 +29,9 @@ router.get(
   async (req, res) => {
     try {
       const user = req.user;
-      const frontendUrl = (process.env.FRONTEND_URL || "http://localhost:3000").replace(
-        /\/+$/,
-        ""
-      );
-
-      const refreshToken = jwt.sign({ id: user.id }, process.env.JWT_REFRESH_SECRET, {
-        expiresIn: "7d",
-      });
+      const frontendUrl = getFrontendUrl();
+      const refreshTokenDays = getRefreshTokenDays();
+      const refreshToken = issueRefreshToken(user.id);
       const hashedRefreshToken = hashToken(refreshToken);
 
       // One refresh token per user (simple baseline)
@@ -35,7 +40,7 @@ router.get(
       await db.query(
         `INSERT INTO refresh_tokens
          (user_id, token_hash, ip_address, user_agent, expires_at)
-         VALUES (?, ?, ?, ?, DATE_ADD(NOW(), INTERVAL 7 DAY))`,
+         VALUES (?, ?, ?, ?, DATE_ADD(NOW(), INTERVAL ${refreshTokenDays} DAY))`,
         [user.id, hashedRefreshToken, req.ip, req.headers["user-agent"]]
       );
 
@@ -44,10 +49,7 @@ router.get(
       res.redirect(`${frontendUrl}/oauth-success`);
     } catch (err) {
       console.error("GOOGLE AUTH ERROR:", err);
-      const frontendUrl = (process.env.FRONTEND_URL || "http://localhost:3000").replace(
-        /\/+$/,
-        ""
-      );
+      const frontendUrl = getFrontendUrl();
       res.redirect(`${frontendUrl}/login?error=oauth_failed`);
     }
   }
